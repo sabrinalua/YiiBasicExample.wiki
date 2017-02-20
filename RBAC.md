@@ -16,7 +16,7 @@ class SiteController extends Controller(){
 
 having saved it in session, the variable can now be accessed globally thus:
 ```php
-Yii::$app->session->set('user.access_level',$level);
+$accessLv = Yii::$app->session->get('user.access_level');
 ```
 
 After that, one merely has to configure the behavior() of a controller in order to have rule based-access control working in their app. 
