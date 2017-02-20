@@ -9,6 +9,7 @@ What we want to do is to store the user's access level in a session, named, say,
 class SiteController extends Controller(){
 	public function actionLogin(){
 	if(validated and logged in)
+		// $level is the  access_level of the user, based on the db tables
 		//the traditional method of setting a session variable
 		$_SESSION['user.access_lv']=$level;
 		//yii's method
