@@ -19,4 +19,4 @@ having saved it in session, the variable can now be accessed globally thus:
 Yii::$app->session->set('user.access_level',$level);
 ```
 
-After that, it is merely a simple action of 
+After that, one merely has to configure the behavior() of a controller in order to have rule based-access control working in their app. 
