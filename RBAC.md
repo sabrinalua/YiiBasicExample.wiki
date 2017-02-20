@@ -1,4 +1,18 @@
-In structural php, when one logs in, one's credentials are stored in $_SESSION[]. in Yii2, we implement IdentityInterface, which is Yii2's own way of storing user data across sessions. I found Yii2's method of defining user access levels a tad tedious, and decided to do things my way. Let's say we have a database with two tables: **user** and **access**, user being the table that holds each user's login credentials,  the access table defining each user's level of access. Like this:
+In structural php, when one logs in, one's credentials are stored in $_SESSION[]. in Yii2, we implement IdentityInterface, which is Yii2's own way of storing user data across sessions. If one's user roles were defined in the user table in this manner: 
+
+user[user_id, username, password, user_role], 
+
+the access level of a user can simply be acquired thus:
+```php
+$level = Yii::$app->user->identity->user_role;
+```
+Developers can then device if/else rules or whatever based on that variable. 
+
+ 
+However, in largescale applications, user's login creds and their roles in the Web App often come in separate tables, which means you wouldn't be able to access the roles via $identity.
+
+
+I found Yii2's method of defining user access levels a tad tedious, and decided to do things my way. Let's say we have a database with two tables: **user** and **access**, user being the table that holds each user's login credentials,  the access table defining each user's level of access. Like this:
 
 user[user_id, username, password]; access[id, user_id, access_level]. 
 
