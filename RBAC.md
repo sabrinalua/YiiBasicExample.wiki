@@ -13,7 +13,7 @@ class SiteController extends Controller(){
 		//the traditional method of setting a session variable
 		$_SESSION['user.access_lv']=$level;
 		//yii's method
-		Yii::$app->session->set('user.access_level',$level);
+		Yii::$app->session->set('user.access_lv',$level);
 	}
 }
 ```
