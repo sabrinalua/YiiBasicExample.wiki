@@ -20,3 +20,5 @@ Yii::$app->session->set('user.access_level',$level);
 ```
 
 After that, one merely has to configure the behavior() of a controller in order to have rule based-access control working in their app. 
+
+_HINT: matchCallback()_
