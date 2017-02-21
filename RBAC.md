@@ -12,7 +12,7 @@ Developers can then device if/else rules or whatever based on that variable.
 However, in largescale applications, user's login creds and their roles in the Web App often come in separate tables, which means you wouldn't be able to access the roles via $identity.
 
 
-I found Yii2's method of defining user access levels a tad tedious, and decided to do things my way. Let's say we have a database with two tables: **user** and **access**, user being the table that holds each user's login credentials,  the access table defining each user's level of access. Like this:
+I found Yii2's method of defining user access levels a tad tedious, and so decided to do things the ol' $_SESSION way. Let's say we have a database with two tables: **user** and **access**, user being the table that holds each user's login credentials,  the access table defining each user's level of access. Like this:
 
 user[user_id, username, password]; access[id, user_id, access_level]. 
 
