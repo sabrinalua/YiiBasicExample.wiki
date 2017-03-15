@@ -1,6 +1,5 @@
 S3Client
 ```php
-
 $s3Client = new S3Client([
   'version'=>'latest',
   'region'=>'us-west-2',
