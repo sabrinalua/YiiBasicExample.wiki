@@ -1,6 +1,19 @@
 S3Client
 ```php
 //S3Client
+
+      $s3Client = new S3Client([
+        'version'=>'latest',
+        'region'=>'us-west-2',
+        'http'=>[
+          'verify'=>'/path/to/my/cert.pem'
+        ],
+        'credentials'=>[
+            'key'=>'my-access-key-id',
+            'secret'=>'my-secret-access-key',
+        ],
+      ]);
+
 ```
 
 CloudFrontClient
