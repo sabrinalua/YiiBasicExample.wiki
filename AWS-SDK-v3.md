@@ -10,7 +10,7 @@ $s3Client = new S3Client([
       'key'=>'access-key-id',
       'secret'=>'secret key'
     ]
-  ]);
+]);
 ```
 
 CloudFrontClient
