@@ -1,25 +1,23 @@
 S3Client
 ```php
 //https://docs.aws.amazon.com/aws-sdk-php/v3/guide/guide/configuration.html#http
+$s3Client = new S3Client([
+  'version'=>'latest',
+  'region'=>'us-west-2',
+  'http'=>[
+    'verify'=>'/path/to/cert.pem'
+    ],
+  'credentials'=>[
+      'key'=>'access-key-id',
+      'secret'=>'secret key'
+    ]
+]);
 
-		$s3Client = new S3Client([
-		  'version'=>'latest',
-		  'region'=>'us-west-2',
-		  'http'=>[
-		    'verify'=>'/path/to/cert.pem'
-		    ],
-		  'credentials'=>[
-		      'key'=>'access-key-id',
-		      'secret'=>'secret key'
-		    ]
-		]);
-
-		$s3client->getCommand('PutObject', [
-            'Bucket' => $bucket,
-            'Key'    => $file->getBaseName(),
-            'Body'   => fopen($filename, 'r')
-        ]);
-
+$s3client->getCommand('PutObject', [
+    'Bucket' => $bucket,
+    'Key'    => $file->getBaseName(),
+    'Body'   => fopen($filename, 'r')
+]);
 ```
 
 CloudFrontClient
